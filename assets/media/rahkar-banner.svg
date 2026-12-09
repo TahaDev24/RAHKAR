@@ -24,7 +24,7 @@
   <g font-family="Tahoma, Arial, sans-serif" fill="#fff">
     <text x="105" y="130" font-size="24" font-weight="700" letter-spacing="7">PERSONAL WORKSPACE</text>
     <text x="105" y="213" font-size="76" font-weight="900" letter-spacing="2">RAHKAR</text>
-    <text x="108" y="260" font-size="25" fill="#c5ddfa">مدیریت هوشمند زندگی · برنامه‌ریزی · بهره‌وری</text>
+    <text x="108" y="260" font-size="25" fill="#c5ddfa">Smart planning · Better focus · Everyday progress</text>
   </g>
   <path d="M105 286H520" stroke="#85bbff" stroke-width="3" stroke-linecap="round" opacity=".8"><animate attributeName="stroke-dasharray" values="0 415;415 0;0 415" dur="8s" repeatCount="indefinite"/></path>
 </svg>
