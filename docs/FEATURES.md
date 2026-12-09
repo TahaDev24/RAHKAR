@@ -1,48 +1,48 @@
-# راهنمای قابلیت‌های راهکار
+# RAHKAR Features Guide
 
-این سند قابلیت‌های قابل مشاهده در نسخه‌ی فعلی کد را توصیف می‌کند. امکاناتی که در رابط یا منطق نسخه‌ی فعلی پیاده‌سازی نشده‌اند، به‌عنوان قابلیت موجود معرفی نشده‌اند.
+This document describes features that are visible in the current codebase. Functionality that is not implemented in the current interface or application logic is intentionally not presented as an existing feature.
 
-## ۱. داشبورد
+## 1. Dashboard
 
-داشبورد خلاصه‌ای از وضعیت فعلی را نمایش می‌دهد: وظایف باز، کارهای موعددار امروز، موارد عقب‌افتاده، درصد تکمیل، پروژه‌های فعال، هدف‌های در جریان و عادت‌های روزانه. نمودار هفتگی بر اساس تاریخ تکمیل ثبت‌شده‌ی وظایف رسم می‌شود.
+The dashboard summarizes the current state of the workspace: open tasks, tasks due today, overdue items, completion percentage, active projects, ongoing goals, and daily habits. The weekly chart is based on the recorded completion dates of tasks.
 
-## ۲. مدیریت وظایف
+## 2. Task Management
 
-هر وظیفه می‌تواند عنوان، توضیحات، اولویت، وضعیت، تاریخ سررسید، زمان یادآوری، پروژه و دسته‌بندی داشته باشد. امکان تکمیل، ویرایش، بایگانی، بازگردانی و حذف وظیفه وجود دارد. در نمای وظایف می‌توان فهرست را بر اساس وضعیت فیلتر کرد.
+A task can include a title, description, priority, status, due date, reminder time, project, and category. Tasks can be completed, edited, archived, restored, or deleted. The task view also supports filtering the list by status.
 
-## ۳. پروژه‌ها و زمان
+## 3. Projects & Time Tracking
 
-پروژه‌ها برای دسته‌بندی وظایف به کار می‌روند. صفحه‌ی جزئیات پروژه، وظایف مرتبط را نشان می‌دهد و زمان صرف‌شده را می‌توان برای پروژه یا وظیفه ثبت کرد. حذف یک پروژه، وظایف متصل به آن را حذف نمی‌کند؛ ارتباط آن‌ها پاک می‌شود.
+Projects organize related tasks. A project details view displays its associated tasks, and time can be recorded against a project or a task. Deleting a project does not delete its associated tasks; their project association is cleared.
 
-## ۴. تقویم شمسی
+## 4. Solar Hijri Calendar
 
-تقویم با استفاده از قابلیت بین‌المللی‌سازی مرورگر، تاریخ جلالی را نمایش می‌دهد. روز انتخاب‌شده می‌تواند وظایف موعددار و رویدادهای ثبت‌شده را نشان دهد. ورودی تاریخ در فرم‌ها با قالب سال/ماه/روز دریافت می‌شود.
+The calendar uses the browser's internationalization capabilities to display Solar Hijri dates. The selected day can show due tasks and recorded events. Date inputs in forms use the year/month/day format.
 
-## ۵. هدف‌ها و عادت‌ها
+## 5. Goals & Habits
 
-برای هر هدف می‌توان مقدار هدف، مقدار فعلی و واحد تعریف کرد. تغییرات پیشرفت در تاریخچه نگهداری می‌شوند. عادت‌ها سوابق روزانه دارند و برنامه، زنجیره‌ی روزهای پیگیری‌شده را محاسبه می‌کند.
+Each goal can define a target value, current value, and unit. Progress changes are stored in its history. Habits keep daily records, and the application calculates the streak of tracked days.
 
-## ۶. یادداشت‌ها، امور مالی و خرید
+## 6. Notes, Finance & Shopping
 
-یادداشت‌ها عنوان، متن و برچسب دارند و در جست‌وجوی سراسری قابل پیدا کردن‌اند. بخش مالی درآمد و هزینه را ثبت و خلاصه‌ی ماهانه را نمایش می‌دهد. فهرست خرید نیز امکان افزودن مورد، علامت‌گذاری انجام و حذف را دارد.
+Notes support a title, body, and tags, and can be found through global search. The finance section records income and expenses and displays a monthly summary. The shopping list supports adding items, marking them as completed, and deleting them.
 
-## ۷. ابزارهای بهره‌وری
+## 7. Productivity Tools
 
-- **پومودورو:** تایمر تمرکز با مدت قابل تنظیم.
-- **کرنومتر:** ثبت زمان سپری‌شده.
-- **تایمر معکوس:** شمارش معکوس با مدت دلخواه.
-- **ماتریس آیزنهاور:** دسته‌بندی کارها بر اساس فوریت و اهمیت.
-- **چک‌لیست:** ساخت فهرست و مدیریت موارد آن.
-- **ساعات کاری:** مشاهده‌ی زمان‌هایی که برای فعالیت‌ها ثبت شده‌اند.
+- **Pomodoro:** A focus timer with an adjustable duration.
+- **Stopwatch:** Tracks elapsed time.
+- **Countdown timer:** Counts down from a chosen duration.
+- **Eisenhower matrix:** Organizes tasks by urgency and importance.
+- **Checklists:** Create lists and manage their items.
+- **Work hours:** Review time recorded for activities.
 
-## ۸. تنظیمات و پشتیبان‌گیری
+## 8. Settings & Backups
 
-نسخه‌ی موجود از پوسته‌ی روشن و تاریک، رنگ اصلی قابل انتخاب و تنظیم اعلان‌ها پشتیبانی می‌کند. امکان خروجی گرفتن از وضعیت برنامه به JSON و بازیابی آن از فایل معتبر وجود دارد. فایل ورودی بازیابی حداکثر ۲۰ مگابایت پذیرفته می‌شود.
+The current version supports light and dark themes, a selectable accent color, and notification settings. Application data can be exported to JSON and restored from a valid file. Restore files are limited to a maximum size of 20 MB.
 
-## محدودیت‌های شناخته‌شده
+## Known Limitations
 
-- حساب کاربری، ورود، سرور بک‌اند و همگام‌سازی ابری در این نسخه وجود ندارد.
-- داده‌ها به پروفایل مرورگر و مبدأ اجرای برنامه وابسته‌اند.
-- پاک‌کردن داده‌های سایت یا فضای مرورگر ممکن است داده‌های محلی را حذف کند.
-- اعلان‌ها به پشتیبانی مرورگر و مجوز کاربر وابسته‌اند؛ رفتار آن‌ها در محیط‌های مختلف یکسان نیست.
-- اجرای آفلاین پس از بارگذاری صفحه، به معنی داشتن Service Worker یا کش نصب‌پذیر نیست؛ در نسخه‌ی فعلی Service Worker تعریف نشده است.
+- This version does not include user accounts, authentication, a backend server, or cloud synchronization.
+- Data is tied to the browser profile and application origin.
+- Clearing site or browser storage may delete locally stored data.
+- Notifications depend on browser support and user permission; behavior may vary between environments.
+- Being able to continue using the page after it has loaded does not mean the app has an installable offline cache. The current version does not define a Service Worker.
