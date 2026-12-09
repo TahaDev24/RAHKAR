@@ -1,0 +1,20 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and local workspace
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary and backup exports — never commit personal app data
+*.bak
+*.tmp
+*.backup.json
+rahkar-backup-*.json
+
+# Logs
+*.log
