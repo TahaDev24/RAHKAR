@@ -1,33 +1,33 @@
-# داده‌ها، ذخیره‌سازی و حریم خصوصی
+# Data, Storage & Privacy
 
-## محل نگهداری اطلاعات
+## Where Data Is Stored
 
-راهکار در نسخه‌ی فعلی از فضای ذخیره‌سازی خود مرورگر استفاده می‌کند:
+In the current version, RAHKAR uses the browser's own storage:
 
-1. **IndexedDB** مسیر اصلی نگهداری وضعیت برنامه است.
-2. **localStorage** مسیر جایگزین برای زمانی است که IndexedDB قابل استفاده نباشد یا در دسترس قرار نگیرد.
+1. **IndexedDB** is the primary storage mechanism for application state.
+2. **localStorage** is the fallback when IndexedDB is unavailable or cannot be used.
 
-نام پایگاه داده `RahkarLocalDB` و نام کلید localStorage برابر `rahkar_local_state_v1` است.
+The database is named `RahkarLocalDB`, and the localStorage key is `rahkar_local_state_v1`.
 
-## چه داده‌هایی ذخیره می‌شوند؟
+## What Data Is Stored?
 
-وضعیت محلی می‌تواند شامل وظایف، پروژه‌ها، هدف‌ها، سوابق عادت‌ها، یادداشت‌ها، درآمد و هزینه، فهرست خرید، رویدادها، چک‌لیست‌ها، زمان‌های ثبت‌شده و تنظیمات برنامه باشد.
+The local application state may include tasks, projects, goals, habit records, notes, income and expenses, shopping-list items, events, checklists, time entries, and application settings.
 
-## انتقال و پشتیبان‌گیری
+## Exporting & Backing Up
 
-از بخش تنظیمات می‌توان یک فایل JSON شامل نسخه‌ی برنامه، زمان خروجی و وضعیت ذخیره‌شده دریافت کرد. هنگام بازیابی، برنامه ساختار داده را بررسی می‌کند و سپس با تأیید کاربر، وضعیت فعلی را جایگزین می‌کند.
+The Settings section can export a JSON file containing the application version, export timestamp, and saved application state. During restoration, the application validates the data structure and, after user confirmation, replaces the current state.
 
-**پیشنهاد:** قبل از بازیابی فایل، از داده‌های فعلی هم خروجی بگیر. فایل پشتیبان را مانند هر سند شخصی دیگری در محلی امن نگهداری کن.
+**Recommendation:** Export the current data before restoring a backup. Keep backup files in a secure location, just like any other personal document.
 
-## مرزهای حریم خصوصی و امنیت
+## Privacy & Security Boundaries
 
-- این نسخه حساب کاربری یا سرور همگام‌سازی ندارد و کد برنامه داده‌ها را به یک سرویس ابری ارسال نمی‌کند.
-- داده‌های مرورگر به‌معنای فضای رمزگذاری‌شده یا گاوصندوق امن نیستند. افراد یا نرم‌افزارهایی که به پروفایل دستگاه دسترسی دارند ممکن است بتوانند به آن‌ها دسترسی پیدا کنند.
-- پاک‌کردن داده‌های سایت، پروفایل مرورگر یا استفاده از مرورگر/دستگاه دیگر می‌تواند باعث از دست رفتن یا در دسترس نبودن داده‌ها شود.
-- فایل JSON پشتیبان به‌صورت متن قابل خواندن است؛ آن را عمومی یا در مخزن Git قرار نده.
-- برای اطلاعات بسیار حساس مانند رمز عبور، اطلاعات بانکی محرمانه یا داده‌هایی که نباید در دستگاه محلی باقی بمانند، از این نسخه استفاده نکن.
-- اعلان‌ها فقط با فعال‌سازی تنظیم مربوط و مجوز مرورگر در دسترس هستند. مرورگر ممکن است درخواست مجوز را رد یا محدود کند.
+- This version has no user account or synchronization server, and the application code does not send data to a cloud service.
+- Browser storage is not an encrypted vault. People or software with access to the device profile may also be able to access the stored data.
+- Clearing site data, removing the browser profile, or switching to another browser or device may make local data unavailable or permanently remove it.
+- JSON backup files are readable text. Do not publish them or commit them to the Git repository.
+- Do not use this version to store highly sensitive information such as passwords, confidential banking details, or data that must not remain on a local device.
+- Notifications require the relevant setting to be enabled and browser permission to be granted. A browser may deny or restrict the permission request.
 
-## پاک‌سازی داده‌ها
+## Clearing Data
 
-گزینه‌ی پاک‌سازی اطلاعات در تنظیمات برنامه، وضعیت جاری راهکار را بازنشانی می‌کند. این عملیات را فقط زمانی انجام بده که فایل پشتیبان داری یا مطمئنی داده‌ها دیگر لازم نیستند.
+The data-clearing option in application settings resets the current RAHKAR state. Use it only after creating a backup or confirming that the existing data is no longer needed.
