@@ -1,53 +1,53 @@
-# معماری فنی
+# Technical Architecture
 
-## نمای کلی
+## Overview
 
-راهکار یک برنامه‌ی سمت‌کاربر (client-side) و بدون مرحله‌ی build است. فایل HTML پوسته‌ی برنامه را تعریف می‌کند و فایل‌های CSS و JavaScript به‌صورت محلی بارگذاری می‌شوند. کد از فریم‌ورک یا پکیج خارجی استفاده نمی‌کند.
+RAHKAR is a client-side application with no build step. The HTML file defines the application shell, while CSS and JavaScript files are loaded locally. The code does not depend on a framework or external package.
 
-## ساختار فایل‌ها
+## File Structure
 
-| مسیر | مسئولیت |
+| Path | Responsibility |
 |---|---|
-| `index.html` | ساختار صفحه، ناوبری، ریشه‌ی نماها، پنجره‌ی مودال و اعلان کوتاه |
-| `assets/css/rahkar.css` | متغیرهای طراحی، اجزای رابط، تم تاریک، واکنش‌گرایی و حرکت‌ها |
-| `assets/js/core.js` | وضعیت اصلی، ابزارهای عمومی، تاریخ شمسی، اعتبارسنجی داده و ذخیره‌سازی |
-| `assets/js/views.js` | تولید نمای داشبورد، صفحات، جست‌وجو و نمودار |
-| `assets/js/dialogs.js` | فرم‌ها، پنجره‌ها، ابزارهای زمان، چک‌لیست و عملیات پشتیبان |
-| `assets/js/controllers.js` | مسیریابی رویدادها، فرمان‌های رابط، یادآورها و راه‌اندازی برنامه |
+| `index.html` | Page structure, navigation, view roots, modal container, and toast notification |
+| `assets/css/rahkar.css` | Design variables, interface components, dark theme, responsive layout, and motion |
+| `assets/js/core.js` | Main state, shared utilities, Solar Hijri date helpers, data validation, and storage |
+| `assets/js/views.js` | Dashboard and page rendering, search, and charts |
+| `assets/js/dialogs.js` | Forms, dialogs, time tools, checklists, and backup operations |
+| `assets/js/controllers.js` | Event routing, interface actions, reminders, and application bootstrap |
 
-اسکریپت‌ها در HTML با ویژگی `defer` و به ترتیب بالا بارگذاری می‌شوند. ترتیب مهم است: بخش‌های بعدی از توابع و متغیرهایی استفاده می‌کنند که در بخش‌های قبلی تعریف شده‌اند. این فایل‌ها عمداً به‌صورت اسکریپت کلاسیک باقی مانده‌اند تا اتصال متغیرهای سراسری نسخه‌ی تک‌فایلی حفظ شود؛ تبدیل آن‌ها به ES Module نیازمند بازطراحی صریح وابستگی‌هاست.
+Scripts are loaded in the HTML with the `defer` attribute and in the order shown above. The order matters: later files use functions and variables defined by earlier files. These files intentionally remain classic scripts to preserve the global-variable connections from the original single-file version. Converting them to ES Modules would require an explicit redesign of those dependencies.
 
-## چرخه‌ی راه‌اندازی
+## Startup Lifecycle
 
-۱. مرورگر HTML و CSS را بارگذاری می‌کند.
-۲. اسکریپت‌های JavaScript به ترتیب تعریف‌شده اجرا و توابع و شنونده‌های رویداد ثبت می‌شوند.
-۳. تابع راه‌اندازی، تاریخ شمسی جاری را محاسبه می‌کند.
-۴. برنامه ابتدا IndexedDB را برای خواندن وضعیت بررسی می‌کند؛ در صورت شکست یا نبود داده، localStorage را امتحان می‌کند.
-۵. تنظیمات اعمال و نمای داشبورد رندر می‌شود.
-۶. تغییرات وضعیت با تابع ذخیره‌سازی در فضای محلی نوشته می‌شوند.
+1. The browser loads the HTML and CSS.
+2. JavaScript files execute in their declared order and register functions and event listeners.
+3. The bootstrap function calculates the current Solar Hijri date.
+4. The application attempts to read its state from IndexedDB; if that fails or no data is available, it tries localStorage.
+5. Settings are applied and the dashboard is rendered.
+6. State changes are written to local storage through the persistence function.
 
-## مدل داده
+## Data Model
 
-ریشه‌ی وضعیت با `schema: 1` نسخه‌بندی شده است و شامل این بخش‌هاست:
+The root application state is versioned with `schema: 1` and includes:
 
-- `settings`: تم، رنگ اصلی، تنظیم اعلان و ساعات کاری
+- `settings`: theme, accent color, notification settings, and work hours
 - `tasks`, `projects`, `goals`, `habits`
 - `notes`, `transactions`, `purchases`, `events`
 - `checklists`, `timeEntries`
-- `timer`, `stopwatch` و تاریخچه‌ی جست‌وجو
+- `timer`, `stopwatch`, and search history
 
-هر رکورد مجموعه‌ای شناسه‌ی متنی دارد. اعتبارسنجی فایل پشتیبان، نسخه‌ی schema، آرایه بودن مجموعه‌ها، یکتایی شناسه‌ها و ساختار آیتم‌های چک‌لیست را بررسی می‌کند.
+Each collection record has a string identifier. Backup validation checks the schema version, collection array types, identifier uniqueness, and checklist-item structure.
 
-## ذخیره‌سازی
+## Storage
 
-نام پایگاه داده‌ی IndexedDB برابر `RahkarLocalDB` و نام object store برابر `appState` است. کلید رکورد وضعیت `state` است. کلید localStorage نیز `rahkar_local_state_v1` است.
+The IndexedDB database is named `RahkarLocalDB`, and its object store is named `appState`. The application-state record uses the key `state`. The localStorage key is `rahkar_local_state_v1`.
 
-تابع `persist()` ابتدا تلاش می‌کند snapshot را در localStorage ذخیره کند و سپس نوشتن IndexedDB را در زنجیره‌ی ذخیره انجام می‌دهد. وضعیت نشان‌داده‌شده در نوار کناری، مسیر ذخیره‌سازی در دسترس را منعکس می‌کند.
+The `persist()` function first attempts to save a snapshot to localStorage and then queues the IndexedDB write in the persistence chain. The storage indicator in the sidebar reflects the available storage path.
 
-## ملاحظات توسعه
+## Development Notes
 
-- قبل از تغییر ساختار وضعیت، سازگاری `validateState()` و `normalizeState()` را بررسی کن.
-- تغییر کلیدهای ذخیره‌سازی یا schema ممکن است بازیابی اطلاعات کاربران فعلی را مختل کند؛ مهاجرت داده باید جداگانه طراحی شود.
-- محتوای ورودی کاربر هنگام نمایش در HTML باید escape شود.
-- ترتیب اسکریپت‌ها در `index.html` را بدون بررسی وابستگی‌ها تغییر نده.
-- نمودار از Canvas 2D استفاده می‌کند و باید پس از تغییر اندازه، دوباره رسم شود.
+- Before changing the state structure, review compatibility with `validateState()` and `normalizeState()`.
+- Changing storage keys or the schema may break restoration of existing user data; data migration should be designed separately.
+- Escape user-provided content before rendering it as HTML.
+- Do not change the script order in `index.html` without checking dependencies.
+- Charts use Canvas 2D and should be redrawn after a resize.
