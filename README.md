@@ -9,6 +9,7 @@
     <img alt="Persian RTL" src="https://img.shields.io/badge/interface-Persian%20%7C%20RTL-1765e8?style=for-the-badge">
     <img alt="Vanilla JavaScript" src="https://img.shields.io/badge/JavaScript-Vanilla-f0c44f?style=for-the-badge&logo=javascript&logoColor=111827">
     <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-149b75?style=for-the-badge">
+    <a href="https://github.com/TahaDev24/RAHKAR/actions/workflows/quality.yml"><img alt="Quality checks" src="https://github.com/TahaDev24/RAHKAR/actions/workflows/quality.yml/badge.svg"></a>
   </p>
   <p>
     <a href="#شروع-سریع">شروع سریع</a> ·
