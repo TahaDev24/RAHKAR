@@ -1,41 +1,41 @@
-# راهنمای مشارکت
+# Contributing to RAHKAR
 
-از پیشنهاد باگ، بهبود مستندات و تغییرات کد استقبال می‌شود.
+Bug reports, documentation improvements, and code contributions are welcome.
 
-## پیش از تغییر
+## Before Making Changes
 
-- ابتدا رفتار فعلی را در [README](README.md) و مستندات مرتبط بررسی کن.
-- تغییر را محدود به یک هدف مشخص نگه دار.
-- اگر ساختار داده‌ی ذخیره‌شده تغییر می‌کند، سازگاری فایل‌های قبلی و مسیر بازیابی را در نظر بگیر.
-- هیچ فایل پشتیبان یا داده‌ی شخصی واقعی را به مخزن commit نکن.
+- Review the current behavior in the [README](README.md) and relevant documentation.
+- Keep each change focused on a clear objective.
+- If the persisted data structure changes, consider backward compatibility and the restore process.
+- Never commit backup files or real personal data to the repository.
 
-## راه‌اندازی محیط
+## Development Setup
 
-نیازی به نصب dependency نیست. پروژه را با یک وب‌سرور استاتیک اجرا کن:
+No dependencies need to be installed. Run the project using a static web server:
 
 ```bash
 python -m http.server 8000
 ```
 
-## کنترل کیفیت
+## Quality Checks
 
-قبل از ارسال تغییر:
+Before submitting a change, run:
 
 ```bash
 node scripts/validate-project.mjs
 ```
 
-سپس مسیرهای مرتبط با تغییر را در مرورگر آزمایش کن و خطاهای Console را بررسی کن.
+Then test the affected flows in a browser and inspect the Console for errors.
 
-## سبک commit
+## Commit Message Style
 
-از پیام‌های کوتاه، روشن و توصیفی استفاده کن؛ نمونه:
+Use short, clear, descriptive commit messages. Examples:
 
 - `feat: add recurring task support`
 - `fix: preserve selected calendar date`
 - `docs: clarify local backup behavior`
 - `refactor: isolate calendar helpers`
 
-## Pull Request
+## Pull Requests
 
-شرح تغییر، دلیل آن، روش تست‌شده و هر محدودیت شناخته‌شده را در Pull Request بنویس. برای تغییرات رابط کاربری، تصویر قبل/بعد در صورت امکان مفید است.
+Describe the change, its motivation, how it was tested, and any known limitations in your pull request. Before-and-after screenshots are helpful for user-interface changes when available.
