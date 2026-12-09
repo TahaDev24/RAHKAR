@@ -1,15 +1,15 @@
-# تاریخچه‌ی تغییرات
+# Changelog
 
-تمام تغییرات مهم این پروژه در این فایل ثبت می‌شوند.
+All notable changes to this project are documented in this file.
 
-## [1.0.0] — نسخه‌ی اولیه
+## [1.0.0] — Initial Release
 
-- داشبورد و نمای کلی وضعیت روزانه
-- مدیریت وظایف و پروژه‌ها
-- تقویم شمسی و رویدادها
-- هدف‌ها و پیگیری عادت‌ها
-- یادداشت‌ها و جست‌وجوی سراسری
-- ثبت درآمد، هزینه و فهرست خرید
-- ابزارهای پومودورو، کرنومتر، تایمر معکوس، ماتریس آیزنهاور و چک‌لیست
-- گزارش‌ها، تنظیمات ظاهری و پشتیبان‌گیری JSON
-- ذخیره‌سازی محلی با IndexedDB و مسیر جایگزین localStorage
+- Dashboard with an overview of daily activity
+- Task and project management
+- Solar Hijri calendar and events
+- Goal tracking and habit tracking
+- Notes and global search
+- Income, expense, and shopping-list management
+- Pomodoro, stopwatch, countdown timer, Eisenhower matrix, and checklist tools
+- Reports, appearance settings, and JSON backups
+- Local storage using IndexedDB with localStorage fallback
