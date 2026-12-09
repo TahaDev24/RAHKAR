@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="راهکار؛ سامانه آفلاین مدیریت زندگی، برنامه‌ریزی و بهره‌وری">
+  <meta name="color-scheme" content="light dark">
+  <title>راهکار | مدیریت هوشمند زندگی</title>
+  <link rel="stylesheet" href="assets/css/rahkar.css">
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/views.js"></script>
+  <script defer src="assets/js/dialogs.js"></script>
+  <script defer src="assets/js/controllers.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18V6h7a4 4 0 0 1 0 8H5m7 0 7 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">راهکار</div><div class="brand-sub">مدیریت هوشمند زندگی</div></div></div>
+  <div class="nav-label">فضای کاری</div>
+  <nav class="nav-list" id="sideNav">
+    <button class="nav-btn active" data-view="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>داشبورد</button>
+    <button class="nav-btn" data-view="tasks"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>مدیریت وظایف</button>
+    <button class="nav-btn" data-view="calendar"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span>تقویم شمسی</button>
+    <button class="nav-btn" data-view="projects"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4V2m8 2V2M7 9h10M7 13h5M7 16h8"/></svg></span>پروژه‌ها</button>
+    <button class="nav-btn" data-view="goals"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>اهداف و عادت‌ها</button>
+    <button class="nav-btn" data-view="notes"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg></span>یادداشت‌ها</button>
+    <button class="nav-btn" data-view="finance"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3m7-3v4"/></svg></span>مدیریت مالی</button>
+  </nav>
+  <div class="nav-label">ابزار و تحلیل</div>
+  <nav class="nav-list">
+    <button class="nav-btn" data-view="tools"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M14 7 7 14m3-10h10v10M4 20l6-6"/><path d="M4 10V4h6"/></svg></span>مرکز ابزارها</button>
+    <button class="nav-btn" data-view="analytics"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/><path d="M17 6h2v2"/></svg></span>آمار و گزارش‌ها</button>
+    <button class="nav-btn" data-view="settings"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15.1 21 16.4l-1.5 2.5-1.9-.6a8 8 0 0 1-1.7 1l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.7-1l-1.9.6-1.5-2.5 1.6-1.3a7 7 0 0 1 0-2L5.2 11.8l1.5-2.5 1.9.6a8 8 0 0 1 1.7-1l.3-1.8h3l.3 1.8a8 8 0 0 1 1.7 1l1.9-.6 1.5 2.5-1.6 1.3a7 7 0 0 1 0 2z"/></svg></span>تنظیمات</button>
+    <button class="nav-btn" data-view="about"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>درباره راهکار</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="storage-chip"><span class="storage-dot" id="storageDot"></span><span id="storageLabel">ذخیره‌سازی محلی فعال</span><br><span>نسخه ۱.۰.۰ · بدون نیاز به اینترنت</span></div><div class="sidebar-credit"><span class="credit-mark">TH</span><span>توسعه توسط <strong>Taha Hesaraki</strong></span></div></div>
+</aside>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<main class="main">
+  <header class="topbar"><div class="top-heading"><button class="icon-btn mobile-menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button><div><div class="top-title" id="pageTitle">داشبورد</div><div class="top-sub" id="todayCaption">امروز، مدیریت بهتر از همین‌جا شروع می‌شود.</div></div></div><div class="top-actions"><div class="search-wrap"><span class="search-icon">⌕</span><input class="search-input" id="globalSearch" placeholder="جست‌وجو در راهکار..." autocomplete="off"></div><button class="icon-btn" id="quickNote" title="یادداشت سریع">✎</button><button class="btn btn-primary" id="quickAdd">＋ افزودن</button></div></header>
+  <section id="viewRoot" class="view"></section>
+</main>
+</div>
+<nav class="bottom-nav" id="bottomNav"><button class="active" data-view="dashboard"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>خانه</button><button data-view="tasks"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>وظایف</button><button data-view="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>تقویم</button><button data-view="projects"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4V2m8 2V2M7 9h10M7 13h5M7 16h8"/></svg>پروژه‌ها</button><button id="mobileMore"><svg viewBox="0 0 24 24"><path d="M14 7 7 14m3-10h10v10M4 20l6-6"/><path d="M4 10V4h6"/></svg>بیشتر</button></nav>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true"><div class="modal" id="modalBox"><div class="modal-head"><div class="modal-title" id="modalTitle"></div><button class="icon-btn" id="modalClose" aria-label="بستن">×</button></div><div id="modalContent"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="hide">
+</body>
+</html>
