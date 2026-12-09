@@ -1,44 +1,44 @@
-# راهنمای بررسی و تست
+# Testing Guide
 
-## بررسی ایستای پروژه
+## Static Project Validation
 
-پیش‌نیاز: Node.js نسخه‌ی ۱۸ یا جدیدتر.
+Prerequisite: Node.js 18 or newer.
 
-در ریشه‌ی مخزن اجرا کن:
+Run this command from the repository root:
 
 ```bash
 node scripts/validate-project.mjs
 ```
 
-این اسکریپت:
-- وجود فایل‌های ورودی و assetهای محلی را بررسی می‌کند.
-- ترتیب فایل‌های JavaScript معرفی‌شده در HTML را کنترل می‌کند.
-- syntax هر فایل JavaScript را با `node --check` بررسی می‌کند.
-- وجود تنظیم reduced-motion در CSS را کنترل می‌کند.
+The script checks:
+- Whether required entry files and local assets exist.
+- The order of JavaScript files referenced by the HTML.
+- The syntax of each JavaScript file using `node --check`.
+- Whether the CSS includes a reduced-motion preference.
 
-همین بررسی در GitHub Actions نیز اجرا می‌شود.
+The same validation is also run through GitHub Actions.
 
-## بررسی دستی در مرورگر
+## Manual Browser Checks
 
-برای بررسی تعاملی، پروژه را از طریق یک وب‌سرور استاتیک اجرا کن؛ مثلاً:
+For interactive testing, serve the project through a static web server. For example:
 
 ```bash
 python -m http.server 8000
 ```
 
-سپس موارد زیر را بررسی کن:
+Then check the following:
 
-1. صفحه‌ی داشبورد بدون خطای کنسول باز شود.
-2. بین بخش‌های داشبورد، وظایف، تقویم، پروژه‌ها، هدف‌ها، یادداشت‌ها، امور مالی، ابزارها، گزارش‌ها و تنظیمات جابه‌جا شو.
-3. یک وظیفه بساز، ویرایش کن، تکمیل کن و پس از بارگذاری مجدد صفحه وضعیتش را بررسی کن.
-4. یک پروژه بساز و یک وظیفه را به آن متصل کن.
-5. تاریخ شمسی، جابه‌جایی ماه و انتخاب روز را بررسی کن.
-6. یک هدف و عادت بساز و ثبت پیشرفت/انجام روزانه را امتحان کن.
-7. پوسته‌ی روشن و تاریک و رنگ اصلی را تغییر بده.
-8. از داده‌ها خروجی JSON بگیر و فقط در صورت داشتن نسخه‌ی پشتیبان، بازیابی را امتحان کن.
-9. چیدمان را در عرض موبایل و دسکتاپ بررسی کن.
-10. در DevTools بخش Application/Storage را برای IndexedDB و localStorage بررسی کن.
+1. The dashboard opens without Console errors.
+2. Navigate between the dashboard, tasks, calendar, projects, goals, notes, finance, tools, reports, and settings.
+3. Create, edit, and complete a task; reload the page and verify that its state persists.
+4. Create a project and associate a task with it.
+5. Check Solar Hijri dates, month navigation, and day selection.
+6. Create a goal and a habit, then test progress updates and daily completion records.
+7. Switch between light and dark themes and change the accent color.
+8. Export the data to JSON. Only test restoration if you have a backup of the current data.
+9. Check the layout at both mobile and desktop widths.
+10. Use the Application/Storage panel in DevTools to inspect IndexedDB and localStorage.
 
-## محدوده‌ی این تست‌ها
+## Test Scope
 
-بررسی خودکار فعلی، تست واحد منطق تجاری یا تست مرورگر واقعی نیست. موفقیت آن فقط صحت نحوی JavaScript و چند قرارداد ساختاری را تأیید می‌کند. برای انتشار مطمئن، تست تعاملی دستی روی مرورگرهای هدف لازم است.
+The current automated check is not a business-logic unit test suite or a real-browser test. A successful run only confirms JavaScript syntax and a small set of structural requirements. Interactive testing on target browsers is still required before a confident release.
